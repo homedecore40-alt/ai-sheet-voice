@@ -1,0 +1,51 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Sheet Voice Assistant</title>
+</head>
+<body>
+  <h1>AI Sheet Voice Assistant</h1>
+
+  <button id="start">🎤 बोलकर बताएं</button>
+  <p id="status">Assistant तैयार है।</p>
+  <h3 id="result"></h3>
+
+  <script>
+    const button = document.getElementById("start");
+    const status = document.getElementById("status");
+    const result = document.getElementById("result");
+
+    button.onclick = function () {
+      const Speech =
+        window.SpeechRecognition ||
+        window.webkitSpeechRecognition;
+
+      if (!Speech) {
+        status.textContent = "Browser voice recognition support नहीं करता।";
+        return;
+      }
+
+      const recognition = new Speech();
+      recognition.lang = "hi-IN";
+
+      recognition.onstart = () => {
+        status.textContent = "🎤 सुन रहा हूँ... बोलिए।";
+      };
+
+      recognition.onresult = (event) => {
+        result.textContent = "आपने कहा: " +
+          event.results[0][0].transcript;
+      };
+
+      recognition.onerror = (event) => {
+        status.textContent = "Error: " + event.error;
+      };
+
+      recognition.start();
+    };
+  </script>
+</body>
+</html>
